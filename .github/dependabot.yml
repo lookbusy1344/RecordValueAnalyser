@@ -19,9 +19,11 @@ updates:
     open-pull-requests-limit: 10
     # Each analyser build references the oldest compiler it supports (Roslyn 4.8 and 5.9, matching the
     # package's analyzer folders). Dependabot follows project references, so a per-directory rule cannot
-    # protect the 4.8 pins. Roslyn upgrades are manual.
+    # protect the 4.8 pins. Roslyn upgrades are manual. An update of Microsoft.CodeAnalysis.Analyzers also
+    # changes Microsoft.CodeAnalysis.CSharp in the same pull request, so Analyzers upgrades are manual too.
     ignore:
       - dependency-name: "Microsoft.CodeAnalysis"
+      - dependency-name: "Microsoft.CodeAnalysis.Analyzers"
       - dependency-name: "Microsoft.CodeAnalysis.CSharp"
       - dependency-name: "Microsoft.CodeAnalysis.CSharp.Workspaces"
 
